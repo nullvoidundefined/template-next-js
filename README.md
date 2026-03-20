@@ -31,24 +31,27 @@ yarn && yarn dev
 1. Copy this folder into your repo (e.g. `apps/web`).
 2. In the **workspace root** `pnpm-workspace.yaml`, include that path (e.g. `apps/*`).
 3. From the repo root: `pnpm install`.
-4. Add workspace-specific scripts in the root `package.json` if you want, for example `"dev:web": "pnpm --filter next-template dev"` (use the `name` from this package’s `package.json`).
+4. Add workspace-specific scripts in the root `package.json` if you want, for example `"dev:web": "pnpm --filter template-next-js dev"` (use the `name` from this package’s `package.json`).
 
 No special Next config is required for a normal workspace layout; keep `next.config.ts` at the app root next to this `package.json`.
 
 ## Scripts
 
-| Script    | Description        |
-| --------- | ------------------ |
-| `pnpm dev`    | Dev server (Turbopack) |
-| `pnpm build`  | Production build   |
-| `pnpm start`  | Serve production build |
-| `pnpm lint`   | ESLint (Next runner) |
-| `pnpm format` | Prettier write     |
+Use `pnpm <script>` or `npm run <script>` (same names; yarn: `yarn <script>`).
+
+| Script   | Description                         |
+| -------- | ----------------------------------- |
+| `dev`    | Dev server (Turbopack via Next)     |
+| `build`  | Production build                    |
+| `start`  | Serve production build              |
+| `lint`   | ESLint (`next lint`)                |
+| `format` | Prettier (`--write` on project)     |
 
 ## Layout
 
-- `src/app/` — App Router routes and layouts
-- `src/app/globals.scss` — global styles (uses Geist CSS variables from `layout.tsx`)
+- `src/app/` — App Router routes and layouts (includes an example `/account` page and nav in `layout.tsx`)
+- `src/app/globals.scss` — global styles (Geist CSS variables from `layout.tsx`)
+- `src/app/page.module.scss` — example CSS module on the home page
 - `public/` — static assets
 - `next-env.d.ts` — Next TypeScript references (committed so clones typecheck immediately)
 
