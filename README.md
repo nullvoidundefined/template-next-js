@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js app template
 
-## Getting Started
+A minimal **[Next.js 15](https://nextjs.org)** (App Router) + **React 19** + **TypeScript** starter: strict TS, `@/*` path alias, **SCSS** (global + CSS modules), **ESLint** + **Prettier**, and **Geist** fonts via `next/font`.
 
-First, run the development server:
+Use it **standalone** or **copy the package** into a **pnpm monorepo** (for example `apps/web` or `packages/site`).
+
+## Requirements
+
+- **Node** `>=20.9.0` (see `engines` in `package.json`)
+- **pnpm** is declared in `packageManager` for [Corepack](https://nodejs.org/api/corepack.html); you can still use npm or yarn if you prefer.
+
+## Standalone
+
+The repo includes **`pnpm-lock.yaml`** (see `packageManager` in `package.json`). Other managers work too; they will create their own lockfile on first install.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install && npm run dev
+# or
+yarn && yarn dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## pnpm monorepo
 
-## Learn More
+1. Copy this folder into your repo (e.g. `apps/web`).
+2. In the **workspace root** `pnpm-workspace.yaml`, include that path (e.g. `apps/*`).
+3. From the repo root: `pnpm install`.
+4. Add workspace-specific scripts in the root `package.json` if you want, for example `"dev:web": "pnpm --filter next-template dev"` (use the `name` from this package’s `package.json`).
 
-To learn more about Next.js, take a look at the following resources:
+No special Next config is required for a normal workspace layout; keep `next.config.ts` at the app root next to this `package.json`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script    | Description        |
+| --------- | ------------------ |
+| `pnpm dev`    | Dev server (Turbopack) |
+| `pnpm build`  | Production build   |
+| `pnpm start`  | Serve production build |
+| `pnpm lint`   | ESLint (Next runner) |
+| `pnpm format` | Prettier write     |
 
-## Deploy on Vercel
+## Layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/app/` — App Router routes and layouts
+- `src/app/globals.scss` — global styles (uses Geist CSS variables from `layout.tsx`)
+- `public/` — static assets
+- `next-env.d.ts` — Next TypeScript references (committed so clones typecheck immediately)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Learn more
+
+- [Next.js documentation](https://nextjs.org/docs)
+- [pnpm workspaces](https://pnpm.io/workspaces)
